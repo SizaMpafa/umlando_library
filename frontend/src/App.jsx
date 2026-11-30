@@ -94,7 +94,7 @@ function convertToASC(gregorianTimestamp) {
     formatted: `${day} ${monthName} ${year}`,
     formattedCommon: `${day} ${commonMonthName} ${year}`,
     formattedNew: `${day} ${newMonthName} ${year}`,
-    formattedNewDescription: `${day} ${newMonthNameDescription} ${year}`,
+    formattedNewDescription: `${newMonthNameDescription}`,
     numeric: `${String(day).padStart(2, "0")}/${monthNumber}/${year}`,
     polarity,
     polaritySign: polarity === "Positive" ? "+" : "−",
@@ -1225,7 +1225,7 @@ function Sidebar({ now }) {
     const id = setInterval(() => setCycleTick((t) => t + 1), 9000);
     return () => clearInterval(id);
   }, []);
-  const topLineStates = [asc.formatted, asc.formattedCommon, asc.formattedNew, asc.formattedNewDescription];
+  const topLineStates = [asc.formatted, asc.formattedCommon, asc.formattedNew];
   const topLine = topLineStates[cycleTick % topLineStates.length];
   const polarityStates = [`${asc.polarity} Polarity`, asc.polaritySign, asc.polarityQuality];
   const polarityLine = polarityStates[cycleTick % 3];
@@ -1246,6 +1246,7 @@ function Sidebar({ now }) {
 
       <div className="rounded-xl p-4 mb-4" style={{ background: hexToRgba(COLORS.gold, 0.07), border: `1px solid ${hexToRgba(COLORS.gold, 0.28)}` }}>
         <div className="text-[10px] uppercase tracking-widest mb-1.5" style={{ color: COLORS.gold, fontFamily: "'JetBrains Mono', monospace" }}>Live Alignment</div>
+        <div className="text-[10px] uppercase tracking-widest mb-1.5" style={{ color: COLORS.gold, fontFamily: "'JetBrains Mono', monospace" }}>{asc.formattedNewDescription}</div>
         <div className="text-base font-semibold leading-snug transition-opacity duration-300" style={{ color: "#F3F6FC", fontFamily: "'Space Grotesk', sans-serif" }}>{topLine}</div>
         <div className="text-xs mt-0.5 transition-all duration-300" style={{ color: COLORS.slate, fontFamily: "'JetBrains Mono', monospace" }}>
           {asc.numeric} ·{" "}
