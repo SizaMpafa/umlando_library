@@ -55,11 +55,11 @@ const ASC_MONTHS = [
   { sign: "Leo", ruler: "Sun" },
   { sign: "Virgo", ruler: "Mercury" },
   { sign: "Libra", ruler: "Venus" },
-  { sign: "Scorpio", ruler: "Pluto/Mars" },
+  { sign: "Scorpio", ruler: "Pluto & Mars" },
   { sign: "Sagittarius", ruler: "Jupiter" },
   { sign: "Capricorn", ruler: "Saturn" },
-  { sign: "Aquarius", ruler: "Saturn" },
-  { sign: "Pisces", ruler: "Jupiter" },
+  { sign: "Aquarius", ruler: "Saturn & Uranus" },
+  { sign: "Pisces", ruler: "Jupiter & Neptune" },
   { sign: "Aries", ruler: "Mars" },
   { sign: "Taurus", ruler: "Venus" },
   { sign: "Gemini", ruler: "Mercury" },
@@ -68,6 +68,8 @@ const ASC_MONTHS = [
 
 // Simulation of @siza_m_official/afri-spirit-calendar-js
 const COMMON_MONTH_NAMES = ["August", "September", "October", "November", "December", "January", "February", "March", "April", "May", "June", "July"];
+const NEW_MONTH_NAMES = ["Mlilo", "Inhlambuluko Yabadala", "Isibeletho", "Bhungane", "Uphawu Lwesivumelwano", "Mthombo Wamathongo", "Mesuli", "Umbongo Nokukhula", "Kuvuka", "Golide", "Isifuba Sibanzi", "Nonkala/Lerhala"];
+const NEW_MONTH_NAMES_DESCRIPTIONS = ["The Month Of Fire", "The Month Of Elders' Cleansing", "The Month Of Womb", "The Month Of The Gatherer", "The Sign Of The Covenant", "The Month Of The Ancenstral Source", "The Month Of The Wiping Away Tears", "The Month Of The Gratitude And Growth", "The Month Of The Awakening", "The Month Of The Gold", "The Month Of The Broad Wisdom", "The Month Of The Water"];
 
 function convertToASC(gregorianTimestamp) {
   const d = new Date(gregorianTimestamp);
@@ -80,6 +82,8 @@ function convertToASC(gregorianTimestamp) {
   const monthNumber = String(monthNum).padStart(2, "0");
   const monthName = `${meta.ruler} (${meta.sign})`;
   const commonMonthName = COMMON_MONTH_NAMES[monthNum - 1];
+  const newMonthName = NEW_MONTH_NAMES[monthNum - 1];
+  const newMonthNameDescription = NEW_MONTH_NAMES_DESCRIPTIONS[monthNum - 1];
   const polarity = monthNum % 2 === 1 ? "Positive" : "Negative";
   return {
     day,
@@ -89,6 +93,8 @@ function convertToASC(gregorianTimestamp) {
     year,
     formatted: `${day} ${monthName} ${year}`,
     formattedCommon: `${day} ${commonMonthName} ${year}`,
+    formattedNew: `${day} ${newMonthName} ${year}`,
+    formattedNewDescription: `${day} ${newMonthNameDescription} ${year}`,
     numeric: `${String(day).padStart(2, "0")}/${monthNumber}/${year}`,
     polarity,
     polaritySign: polarity === "Positive" ? "+" : "−",
@@ -1209,8 +1215,8 @@ function Sidebar({ now }) {
   const activeSign = getActiveSign(now);
   const activeElement = ELEMENT_META[activeSign.element];
 
-  // Two independent 9-second cycles: the top line alternates between the
-  // planetary/zodiac name and the plain month name; the polarity readout
+  // Two independent 9-second cycles: the top line cycles through the
+  // planetary/zodiac name and the three month-name formats; the polarity readout
   // steps through word → sign → quality. Both tick off the same 9s clock,
   // just with different cycle lengths (2 states vs 3), so they naturally
   // fall in and out of sync with each other.
@@ -1219,7 +1225,8 @@ function Sidebar({ now }) {
     const id = setInterval(() => setCycleTick((t) => t + 1), 9000);
     return () => clearInterval(id);
   }, []);
-  const topLine = cycleTick % 2 === 0 ? asc.formatted : asc.formattedCommon;
+  const topLineStates = [asc.formatted, asc.formattedCommon, asc.formattedNew, asc.formattedNewDescription];
+  const topLine = topLineStates[cycleTick % topLineStates.length];
   const polarityStates = [`${asc.polarity} Polarity`, asc.polaritySign, asc.polarityQuality];
   const polarityLine = polarityStates[cycleTick % 3];
   const isSignState = cycleTick % 3 === 1;
