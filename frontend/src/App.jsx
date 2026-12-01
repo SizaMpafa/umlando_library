@@ -1210,7 +1210,9 @@ function AlignmentCompass() {
 /* ------------------------------------------------------------------ */
 /* Sidebar — live ASC clock + zodiac-driven elemental alignment         */
 /* ------------------------------------------------------------------ */
+const MONTH_BLUE = "#89CFF0"; // moonlight blue — month ← moon ← water / feminine energy
 function Sidebar({ now }) {
+  const MONTH_BLUE = "#89CFF0"; // moonlight blue — month ← moon ← water / feminine energy
   const asc = convertToASC(now.toISOString());
   const activeSign = getActiveSign(now);
   const activeElement = ELEMENT_META[activeSign.element];
@@ -1246,8 +1248,13 @@ function Sidebar({ now }) {
 
       <div className="rounded-xl p-4 mb-4" style={{ background: hexToRgba(COLORS.gold, 0.07), border: `1px solid ${hexToRgba(COLORS.gold, 0.28)}` }}>
         <div className="text-[10px] uppercase tracking-widest mb-1.5" style={{ color: COLORS.gold, fontFamily: "'JetBrains Mono', monospace" }}>Live Alignment</div>
-        <div className="text-[10px] uppercase tracking-widest mb-1.5" style={{ color: COLORS.gold, fontFamily: "'JetBrains Mono', monospace" }}>{asc.formattedNewDescription}</div>
-        <div className="text-base font-semibold leading-snug transition-opacity duration-300" style={{ color: "#F3F6FC", fontFamily: "'Space Grotesk', sans-serif" }}>{topLine}</div>
+        <div className="flex items-start gap-1.5 mb-1.5" style={{ color: MONTH_BLUE }}>
+          <Moon size={12} className="mt-0.5 shrink-0" style={{ filter: `drop-shadow(0 0 4px ${hexToRgba(MONTH_BLUE, 0.6)})` }} />
+          <span className="text-xs font-medium leading-snug" style={{ fontFamily: "'Space Grotesk', sans-serif", textShadow: `0 0 10px ${hexToRgba(MONTH_BLUE, 0.35)}` }}>
+            {asc.formattedNewDescription}
+          </span>
+        </div>        
+        <div className="text-base font-semibold leading-snug transition-opacity duration-300 lg:min-h-[2.75rem]" style={{ color: "#F3F6FC", fontFamily: "'Space Grotesk', sans-serif" }}>{topLine}</div>
         <div className="text-xs mt-0.5 transition-all duration-300" style={{ color: COLORS.slate, fontFamily: "'JetBrains Mono', monospace" }}>
           {asc.numeric} ·{" "}
           <span style={isSignState ? { color: signColor, fontWeight: 800, fontSize: "1.05rem", textShadow: `0 0 8px ${hexToRgba(signColor, 0.6)}` } : undefined}>
